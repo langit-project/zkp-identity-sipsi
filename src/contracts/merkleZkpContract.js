@@ -2,8 +2,8 @@
 const { ethers } = require("ethers");
 require("dotenv").config();
 
-// Import the contract ABI - IdentityMerkleZKP (v0.5 leaf model)
-const contract = require("./IdentityMerkleZKP.json");
+// Import the contract ABI - sesuaikan dengan contract v0.5 (model leaf)
+const contract = require("./IdentityMerkleZKPv0.5.json");
 const abi = contract.abi;
 
 const provider = new ethers.JsonRpcProvider(process.env.POLYGON_MAINNET_RPC_URL || "https://polygon-bor-rpc.publicnode.com");
