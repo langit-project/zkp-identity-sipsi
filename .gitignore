@@ -13,3 +13,7 @@ Thumbs.db
 
 # Environment
 .env
+.env.local
+.env.prod
+.env.backup
+.env.*.backup

@@ -287,7 +287,7 @@ class MerkleZKPService {
     const contractRootBig = BigInt(await merkleZkpContract.currentMerkleRoot());
     if (debug) console.log("🔹 Contract Merkle root:", contractRootBig.toString());
 
-    if (contractRootBig !== BigInt(publicSignals[0])) {
+    if (contractRootBig !== BigInt(publicSignals[2])) {
         console.error("❌ Merkle root mismatch between circuit and contract");
         throw new Error("Merkle root mismatch (check on-chain vs local)");
     }
@@ -305,17 +305,19 @@ class MerkleZKPService {
 
     // 6️⃣ Kirim ke kontrak
     const leafHex = toBytes32Hex(leafCompute);
-    if (debug) console.log("🔹 leafHex to send:", leafHex);
-    console.log("Contract object:", merkleZkpContract);
-    console.log("Available contract methods:", Object.keys(merkleZkpContract));
-    console.log("Type of contract:", typeof merkleZkpContract);
+    const nullifierHex = toBytes32Hex(BigInt(publicSignals[1]));
+    if (debug) {
+        console.log("🔹 leafHex to send:", leafHex);
+        console.log("🔹 nullifierHex to send:", nullifierHex);
+    }
 
     try {
         const tx = await merkleZkpContract.verifyIdentity(
           proof.a, 
           proof.b, 
           proof.c, 
-          leafHex
+          leafHex,
+          nullifierHex
         );
         const receipt = await tx.wait();
 

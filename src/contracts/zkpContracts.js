@@ -4,7 +4,9 @@ require("dotenv").config();
 
 const contract = require("./IdentityZKP.json");
 const abi = contract.abi;
-const provider = new ethers.JsonRpcProvider(process.env.POLYGON_MAINNET_RPC_URL);
+const provider = new ethers.JsonRpcProvider(
+  process.env.POLYGON_MAINNET_RPC_URL || process.env.RPC_URL || "https://polygon-bor-rpc.publicnode.com"
+);
 const signer = new ethers.Wallet(process.env.PRIVATE_KEY, provider);
 
 const identityContract = new ethers.Contract(process.env.IDENTITY_CONTRACT_ADDRESS, abi, signer);

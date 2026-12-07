@@ -33,6 +33,9 @@ class MerkleZKPController {
       if (!userId || !nik || !nama || !ttl || !key) {
         return res.status(400).json({ error: "Missing required fields." });
       }
+      if (String(key).length < 8) {
+        return res.status(400).json({ error: "Kata kunci identitas minimal 8 karakter." });
+      }
 
       // Store only identity hash, not raw data
       const result = await merkleZkpService.submitUserData(userId, nik, nama, ttl, key);
@@ -74,9 +77,15 @@ class MerkleZKPController {
   async verify(req, res) {
     try {
       const { userId, nik, nama, ttl, key } = req.body;
-      console.log('Data untuk verifikasi:', { userId, nik, nama, ttl, key });
+      console.log('Memproses verifikasi untuk userId:', userId);
       if (!userId || !nik || !nama || !ttl || !key) {
         return res.status(400).json({ error: "Missing required fields." });
+      }
+      if (String(key).length < 8) {
+        return res.status(400).json({ error: "Kata kunci identitas minimal 8 karakter." });
+      }
+      if (String(key).length < 8) {
+        return res.status(400).json({ error: "Kata kunci identitas minimal 8 karakter." });
       }
 
       // Generate Merkle proof and submit to contract
