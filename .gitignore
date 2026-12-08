@@ -17,3 +17,9 @@ Thumbs.db
 .env.prod
 .env.backup
 .env.*.backup
+.env.testing
+.env.testing.*
+data/testing/
+data/local/
+data/prod/
+data/0x*/
